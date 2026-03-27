@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Application Result</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5f5f5;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            margin-top: 50px;
+            max-width: 700px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.1);
+        }
+        .status-approved {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .status-rejected {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .credit-bar {
+            height: 25px;
+            border-radius: 12px;
+            background-color: #e9ecef;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .credit-fill {
+            height: 100%;
+            text-align: center;
+            color: #fff;
+            line-height: 25px;
+            font-weight: bold;
+        }
+        .reasons {
+            margin-top: 20px;
+        }
+        .reason-item {
+            background-color: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        .btn-home {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container text-center">
+    <h2>Loan Application Result</h2>
+    <hr>
+    
+    <h4>Credit Score: {{ credit_score }}</h4>
+    
+    <div class="credit-bar">
+        <div 
+            class="credit-fill" 
+            style="width: {{ ((credit_score-300)/550)*100 }}%; background-color: {% if result == 'Loan Approved' %}#28a745{% else %}#dc3545{% endif %};">
+            {{ credit_score }}
+        </div>
+    </div>
+
+    <h3 class="{% if result == 'Loan Approved' %}status-approved{% else %}status-rejected{% endif %}">
+        {{ result }}
+    </h3>
+
+    {% if reasons %}
+    <div class="reasons text-start">
+        <h5>Reasons for Rejection:</h5>
+        {% for reason in reasons %}
+            <div class="reason-item">{{ reason }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <a href="{{ url_for('home') }}" class="btn btn-primary btn-home">Back to Home</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

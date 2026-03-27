@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Credit Scoring System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: url("{{ url_for('static', filename='loan.jpeg') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .box {
+            width: 420px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            background: rgba(255,255,255,0.95);
+        }
+        input, button {
+            width: 80%;
+            padding: 12px;
+            margin: 10px 0;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+<div class="box">
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% for c, m in messages %}
+<p class="{{ c }}">{{ m }}</p>
+{% endfor %}
+{% endwith %}
+{% if mode == "login" %}
+<h2>Login</h2>
+<form method="POST">
+<input name="username" placeholder="Username" required>
+<input type="password" name="password" placeholder="Password" required>
+<button>Login</button>
+</form>
+<a href="/?mode=register">Register</a>
+
+{% elif mode == "register" %}
+<h2>Register</h2>
+<form method="POST">
+<input name="username" placeholder="Username" required>
+<input type="password" name="password" placeholder="Password" required>
+<button>Register</button>
+</form>
+<a href="/">Login</a>
+{% endif %}
+</div>
+</body>
+</html>
+

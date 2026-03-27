@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title> FHMM Bank | Loan Services</title>
+    <style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, sans-serif;
+    }
+    .top-bar {
+    position: fixed;
+    right: 20px;
+    top: 15px;
+    
+}     
+    .top-bar {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.top-bar .welcome {
+    color: rgba(40,45,100,0.92);
+    font-size: 24px;
+}
+
+.top-bar a {
+    background: rgba(40,45,100,0.92);
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+
+    html{
+        scroll-behavior:smooth;
+    }
+    .navbar{
+        position:absolute;
+        top:30px;
+        left:50%;
+        transform: translateX(-50%);
+        z-index:2;
+    }
+    .navbar a{
+        color:white;
+        text-decoration:none;
+        margin-left:30px;
+        font-size:18px;
+        font-weight:500;
+    }    
+    
+    .hero{
+        height:100vh;
+        width:100%;
+        background:
+            linear-gradient(rgba(40,45,100,0.92), rgba(40,45,100,0.92)),
+            url("{{url_for('static',filename='harvey.jpeg')}}");
+        background-size:cover;
+        background-position:center;
+        display:flex;
+        justify-content:center; 
+        align-items:center;     
+        position:relative;
+        overflow:hidden;
+    }
+    .hero-content .welcome {
+    font-size: 48px;         
+    font-weight: 650;
+    margin-bottom: 10px;   
+    position: relative;
+    top: -70px;           
+}
+    .hero-content{
+        position:relative;
+        color:white;
+        max-width:420px;
+        z-index:1;
+        text-align:center;  
+    }
+
+    .hero-content h1{
+        font-size:52px;
+        line-height:1.1;
+        margin-bottom:20px;
+        font-weight:bold;
+    }
+
+    .hero-content p{
+        font-size:16px;
+        margin-bottom:30px;
+        line-height:1.6;
+    }
+
+    .hero-content a{
+        display:inline-block;
+        padding:12px 30px;
+        background:white;
+        color:#2c2f6b;
+        font-weight:bold;
+        text-decoration:none;
+        margin-bottom:15px;
+    }
+
+    
+    section{
+        padding:80px;
+    }
+
+    #about{
+        background:#f5f6fa;
+    }
+
+    #contact{
+        background:#ffffff;
+    }
+
+    section h2{
+        font-size:32px;
+        margin-bottom:20px;
+        color:#2c2f6b;
+    }
+
+    section p{
+        font-size:15px;
+        max-width:1200px;
+        line-height:1.6;
+    }
+</style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+    </div>
+     <div class="top-bar">
+    
+    <a href="{{ url_for('logout') }}" >Logout</a>
+</div>
+    <div class="hero" id="home">
+        <div class="hero-content">
+      
+            <span class="welcome">Welcome, {{ session['user'] }}</span>
+            <h1 style="text-align: center;" >
+                BANKING 
+                LOAN 
+                SERVICES
+            </h1>
+            <p style="text-align: center;">
+                Choose the right banking loan 
+                for your personal, car, home, 
+                or business finance needs today.
+            </p>
+            <a href=/application>APPLY NOW</a>
+            
+        </div>
+    </div>
+    <section id="about">
+        <h2>About Us</h2>
+        <p>
+            FHMM Bank is a student-developed banking loan management system created to understand and demonstrate real-world financial services using web technologies. 
+            This project focuses on providing a simple and user-friendly platform for managing loan-related activities.
+            The system allows users to view loan services such as personal loans, home loans, vehicle loans, and education loans. 
+            Users can register, log in securely, submit loan applications, and provide required personal and financial details through an organized interface.
+        <br>
+            FHMM Bank emphasizes data security, proper validation, and ease of use. The main objective of this project is to simulate a real banking environment while enhancing practical knowledge in web development and financial systems.
+        </p>
+    </section>
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p>
+            📞 Phone: +91 9876686223 <br><br>
+            ✉ Email: support@fhmm.com <br><br>
+            📍 Address: Vellore, India
+        </p>
+    </section>
+</body>
+</html>
+

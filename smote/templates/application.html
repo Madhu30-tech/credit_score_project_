@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Loan Application Form</title>
+
+<style>
+
+h1{ text-align:center; }
+
+body{
+font-family: Arial, sans-serif;
+padding:30px;
+background-image: url("{{url_for('static',filename='blu.jpeg')}}");
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+background-attachment: fixed;
+}
+
+.container{
+max-width:1000px;
+background: rgba(255,255,255,0.95);
+padding:25px;
+margin:auto;
+border-radius:8px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{ margin-bottom:15px; }
+
+.section{ margin-bottom:35px; }
+
+.grid-2{
+display:grid;
+grid-template-columns: 1fr 1fr;
+gap:25px;
+}
+
+.grid-3{
+display:grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap:25px;
+}
+
+label{
+font-weight:bold;
+margin-bottom:6px;
+display:block;
+}
+
+input, textarea{
+width:80%;
+padding:10px;
+border:1px solid #ccc;
+border-radius:4px;
+margin-bottom:15px;
+}
+
+.age-box{ max-width:150px; }
+.age-input{ width:50%; }
+
+.small-input-box{ max-width:260px; }
+.small-input{ width:100%; }
+
+select{
+width:100%;
+padding:10px;
+border:1px solid #ccc;
+border-radius:4px;
+margin-bottom:15px;
+}
+
+textarea{ resize:none; height:60px; }
+
+.radio-group{
+display:flex;
+gap:24px;
+align-items:center;
+margin-bottom:20px;
+}
+
+.radio-group label{
+display:flex;
+align-items:center;
+gap:6px;
+font-weight:normal;
+white-space:nowrap;
+}
+
+.radio-group input[type="radio"]{ margin:0; }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Loan Application Form</h1>
+
+<form action="/predict" method="POST">
+
+<div class="section">
+
+<h2>1. Personal Details</h2>
+
+<div class="grid-2">
+
+<div>
+<label>First Name</label>
+<input type="text" name="first_name">
+</div>
+
+<div>
+<label>Last Name</label>
+<input type="text" name="last_name">
+</div>
+
+<div class="age-box">
+<label>Age</label>
+<input type="number" name="age" class="age-input" required>
+</div>
+
+<div>
+<label>Gender</label>
+<div class="radio-group">
+<label><input type="radio" name="gender" value="0" required> Male</label>
+<label><input type="radio" name="gender" value="1"> Female</label>
+<label><input type="radio" name="gender" value="2"> Others</label>
+</div>
+</div>
+
+</div>
+
+<label>Education</label>
+
+<div class="radio-group">
+<label><input type="radio" name="education" value="0" required> Uneducated</label>
+<label><input type="radio" name="education" value="1"> 10th / 12th</label>
+<label><input type="radio" name="education" value="2"> Graduate</label>
+</div>
+
+<label>Street Address</label>
+
+<textarea name="address"></textarea>
+
+<div class="grid-3">
+
+<div>
+<label>State</label>
+<select name="state">
+<option value="">Select State</option>
+<option>Tamil Nadu</option>
+<option>Karnataka</option>
+<option>Kerala</option>
+<option>Andhra Pradesh</option>
+<option>Telangana</option>
+<option>Maharashtra</option>
+<option>Delhi</option>
+<option>West Bengal</option>
+<option>Gujarat</option>
+<option>Rajasthan</option>
+</select>
+</div>
+
+<div>
+<label>Country</label>
+<input type="text" name="country">
+</div>
+
+<div>
+<label>Pincode</label>
+<input type="text" name="pincode">
+</div>
+
+</div>
+
+<div class="grid-2">
+
+<div>
+<label>Contact Number</label>
+<input type="text" name="contact" required>
+</div>
+
+<div>
+<label>Alternative Contact</label>
+<input type="text" name="alt_contact">
+</div>
+
+</div>
+
+<label>House Ownership</label>
+
+<div class="radio-group">
+<label><input type="radio" name="house" value="1" required> Own</label>
+<label><input type="radio" name="house" value="0"> Rent</label>
+</div>
+
+<label>Residential Type</label>
+
+<div class="radio-group">
+<label><input type="radio" name="residential" value="1" required> Urban</label>
+<label><input type="radio" name="residential" value="0"> Rural</label>
+</div>
+
+<label>Marital Status</label>
+
+<div class="radio-group">
+<label><input type="radio" name="marital" value="0" required> Unmarried</label>
+<label><input type="radio" name="marital" value="1"> Married</label>
+</div>
+
+</div>
+
+<hr>
+
+<div class="section">
+
+<h2>2. Financial Details</h2>
+
+<div class="grid-2">
+
+<div>
+<label>Annual Income</label>
+<input type="number" name="income" required>
+</div>
+
+<div>
+<label>Monthly Expense</label>
+<input type="number" name="expense" required>
+</div>
+
+<div>
+<label>Existing Loans</label>
+<input type="number" name="existing_loans" required>
+</div>
+
+<div>
+<label>Outstanding Debt</label>
+<input type="number" name="debt" required>
+</div>
+
+</div>
+
+<div class="small-input-box">
+<label>Total Existing Loan Amount</label>
+<input type="number" name="total_existing_loan" class="small-input" required>
+</div>
+
+</div>
+
+<hr>
+
+<div class="section">
+
+<h2>3. Loan Details</h2>
+
+<div class="grid-2">
+
+<div>
+<label>Loan Amount</label>
+<input type="number" name="loan_amount" required>
+</div>
+
+<div>
+<label>Loan Term (Months)</label>
+<input type="number" name="loan_term" required>
+</div>
+
+</div>
+
+<label>Loan Purpose</label>
+
+<div class="radio-group">
+<label><input type="radio" name="loan_purpose" value="1" required> Home</label>
+<label><input type="radio" name="loan_purpose" value="2"> Vehicle</label>
+<label><input type="radio" name="loan_purpose" value="3"> Education</label>
+<label><input type="radio" name="loan_purpose" value="4"> Personal</label>
+</div>
+
+<label>Co-Applicant</label>
+
+<div class="radio-group">
+<label><input type="radio" name="co_applicant" value="1" required> Yes</label>
+<label><input type="radio" name="co_applicant" value="0"> No</label>
+</div>
+
+<div class="small-input-box">
+<label>Bank Account History (Years)</label>
+<input type="number" name="bank_history" class="small-input" required>
+</div>
+
+<label>Loan Type</label>
+
+<div class="radio-group">
+<label><input type="radio" name="loan_type" value="1" required> Secured</label>
+<label><input type="radio" name="loan_type" value="0"> Unsecured</label>
+</div>
+
+</div>
+
+<div style="text-align:center; margin-top:30px;">
+
+<button type="submit"
+style="
+padding:12px 30px;
+background:#2c2f6b;
+color:white;
+border:none;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+border-radius:4px;">
+SUBMIT APPLICATION </button>
+
+</div>
+
+</form>
+
+</div>
+
+</body>
+</html>
+
+
